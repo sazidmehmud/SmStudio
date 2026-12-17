@@ -11,7 +11,7 @@
 
 ## 🚀 Quick Install (Termux)
 
-    git clone https://github.com/sazidmehmud/SmStudio.git && cd SmStudio && bash scripts/setup_termux.sh && python main.py
+    pkg install -y git && git clone https://github.com/sazidmehmud/SmStudio.git && cd SmStudio && bash scripts/setup_termux.sh && python main.py
 
 পরে চালু করতে শুধু: `python main.py` (বা `bash scripts/start.sh`)
 
