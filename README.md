@@ -47,3 +47,85 @@
 ## ⚖️ Legal
 For personal and authorized use only.
 Made with ❤️ on Termux by Sm Mehmud
+
+---
+
+## 📦 Installation (Step-by-Step)
+
+### Prerequisites
+- Android + **Termux** (F-Droid version recommended)
+- Internet connection
+- ~500 MB free storage (Python + ffmpeg + yt-dlp)
+
+### One-Liner (fresh Termux)
+    pkg install -y git && git clone https://github.com/sazidmehmud/SmStudio.git && cd SmStudio && bash scripts/setup_termux.sh && python main.py
+
+### Manual Step-by-Step
+1. Update Termux:
+       pkg update -y && pkg upgrade -y
+2. Grant storage permission (approve popup):
+       termux-setup-storage
+3. Install system packages:
+       pkg install -y python ffmpeg git openssl libxml2 libxslt termux-api aria2
+4. Clone the repo:
+       git clone https://github.com/sazidmehmud/SmStudio.git
+       cd SmStudio
+5. Install Python dependencies:
+       pip install --upgrade pip wheel setuptools
+       pip install -r requirements.txt
+6. Run SmStudio:
+       python main.py
+
+> If `pydantic-core` fails on Python 3.14:
+> `pip install pydantic-core==2.41.5 --index-url https://termux-user-repository.github.io/pypi/ --only-binary=:all:`
+
+---
+
+## 🗑️ Uninstallation (Clean Removal)
+
+### 1. Stop SmStudio
+In Termux press `Ctrl + C` (if `python main.py` or `start.sh` is running).
+
+### 2. Remove the app & code
+    rm -rf ~/SmStudio
+
+### 3. (Optional) Delete downloaded media
+    rm -rf /sdcard/SmStudio
+
+### 4. (Optional) Remove saved GitHub token
+    rm -f ~/.git-credentials
+
+### 5. (Optional) Uninstall system packages
+    pkg uninstall -y python ffmpeg aria2
+    pkg uninstall -y openssl libxml2 libxslt termux-api
+
+### 6. Clear PWA data
+Browser → Site settings → `127.0.0.1:8080` → Clear & reset  
+(or uninstall the installed SmStudio PWA from the home screen).
+
+---
+
+## 🔄 Update SmStudio
+
+    cd ~/SmStudio
+    git pull origin main
+    pip install -r requirements.txt --upgrade
+    python main.py
+
+---
+
+## 🩺 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `git: command not found` | `pkg install -y git` |
+| `ModuleNotFoundError: pydantic` | Install `pydantic-core` wheel (note above) |
+| `ffmpeg not found` | `pkg install -y ffmpeg` |
+| Files show 0 | Keep server running + `termux-setup-storage` |
+| Slow downloads | `pkg install -y aria2` |
+| Old UI cached | Clear browser storage / reinstall PWA |
+| Server stops in background | Termux notification → wake lock; battery unrestricted |
+
+---
+
+**SmStudio v2.0.0** • Personal & authorized use only • `</> Sm Mehmud`
