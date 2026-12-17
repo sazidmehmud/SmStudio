@@ -143,3 +143,9 @@ Browser → Site settings → `127.0.0.1:8080` → Clear & reset
 ---
 
 **SmStudio v2.0.0** • Personal & authorized use only • `</> Sm Mehmud`
+
+---
+## ⚠️ Termux N.B.
+- Correct command: `pip install -r requirements.txt` (must use `-r`)
+- Install system packages first: `pkg install -y python ffmpeg git openssl libxml2 libxslt termux-api aria2`
+- Easiest setup: `bash scripts/setup_termux.sh`
