@@ -1,14 +1,22 @@
 import os
 import shutil
+import subprocess
 import sys
 
-ART_LINES = [
-    r"  _____             _____  _               _  _        ",
-    r" /  ___|           /  ___|| |             | |(_)       ",
-    r" \ `--.  _ __ ___  \ `--. | |_  _   _   __| | _   ___  ",
-    r"  `--. \| '_ ` _ \  `--. \| __|| | | | / _` || | / _ \ ",
-    r" /\__/ /| | | | | |/\__/ /| |_ | |_| || (_| || || (_) |",
-    r" \____/ |_| |_| |_|\____/  \__| \__,_| \__,_||_| \___/ ",
+BIG_ART = [
+    "  _____             _____  _               _  _         ",
+    " /  ___|           /  ___|| |             | |(_)        ",
+    " \\ `--.  _ __ ___  \\ `--. | |_  _   _   __| | _   ___   ",
+    "  `--. \\| '_ ` _ \\  `--. \\| __|| | | | / _` || | / _ \\  ",
+    " /\\__/ /| | | | | |/\\__/ /| |_ | |_| || (_| || || (_) | ",
+    " \\____/ |_| |_| |_|\\____/  \\__| \\__,_| \\__,_||_| \\___/  ",
+]
+
+SMALL_ART = [
+    " ___ _  _  ___ _  _ ___ _____ ___  ",
+    "/ __| || |/ __| || |   \\_ _| _ \\ ",
+    "\\__ \\ __ | (_ | __ | |) | | |   / ",
+    "|___/_||_|\\___|_||_|___/___|_|_\\  ",
 ]
 
 COLORS = [114, 79, 44, 50, 43, 141]
@@ -25,35 +33,58 @@ def _use_color():
 
 def _cols():
     try:
-        return shutil.get_terminal_size((80, 24)).columns
+        out = subprocess.check_output(
+            ["stty", "size"], stderr=subprocess.DEVNULL, text=True, timeout=2
+        ).strip()
+        parts = out.split()
+        if len(parts) == 2 and parts[1].isdigit():
+            cols = int(parts[1])
+            if cols > 10:
+                return cols
     except Exception:
-        return 80
+        pass
+    try:
+        c = shutil.get_terminal_size((80, 24)).columns
+        if c > 10:
+            return c
+    except Exception:
+        pass
+    return 80
 
 
-def print_banner(local_url=None, lan_url=None, app_name="SmStudio", tagline="Media Downloader & File Manager", version=None):
+def _print_art(lines, color):
+    for idx, line in enumerate(lines):
+        text = line.rstrip()
+        if not text:
+            print()
+            continue
+        if color:
+            c = COLORS[idx % len(COLORS)]
+            print(f"\033[38;5;{c}m{text}\033[0m")
+        else:
+            print(text)
+
+
+def print_banner(local_url=None, lan_url=None, app_name="SmStudio",
+                 tagline="Media Downloader & File Manager", version=None):
     cols = _cols()
     color = _use_color()
-    max_w = max(len(l.rstrip()) for l in ART_LINES)
-    big = cols >= (max_w + 2) or os.environ.get("SMSTUDIO_BIG_ASCII") == "1"
 
-    if big:
-        for idx, line in enumerate(ART_LINES):
-            text = line.rstrip()
-            if not text:
-                print()
-                continue
-            pad = max(0, (cols - len(text)) // 2) if cols >= len(text) else 0
-            if color:
-                c = COLORS[idx % len(COLORS)]
-                print(f"{' ' * pad}\033[38;5;{c}m{text}\033[0m")
-            else:
-                print(f"{' ' * pad}{text}")
+    big_w = max(len(l.rstrip()) for l in BIG_ART)
+    small_w = max(len(l.rstrip()) for l in SMALL_ART)
+    force_big = os.environ.get("SMSTUDIO_BIG_ASCII") == "1"
+
+    if cols >= big_w + 2 or (force_big and cols >= big_w):
+        _print_art(BIG_ART, color)
+    elif cols >= small_w + 1:
+        _print_art(SMALL_ART, color)
     else:
-        title = f"⚡ {app_name}  •  {tagline}"
+        title = f"⚡ {app_name} • {tagline}"
         print(f"\033[1;38;5;114m{title}\033[0m" if color else title)
 
     line = f"{app_name} v{version} • {tagline}" if version else f"{app_name} • {tagline}"
-    sep = "─" * min(cols, 56)
+    sep = "─" * min(cols, 48)
+
     if color:
         print(f"\033[38;5;45m{line}\033[0m")
         print(f"\033[38;5;240m{sep}\033[0m")
