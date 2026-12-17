@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080a0f"/>
+  <title>About Dev • SmStudio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="stylesheet" href="/css/base.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/layout.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/components.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/pages.css?v=2.0.9"/>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a href="/" class="btn-icon" aria-label="Back"><svg class="icon"><use href="/icons/ui-sprite.svg#i-chevron-left"/></svg></a>
+      <div class="page-title">About Dev</div>
+    </header>
+
+    <main class="page-main">
+      <div class="about-card">
+        <div class="about-cover">
+          <img src="/assets/dev/cover.jpg" alt="" onerror="this.style.display='none'">
+          <div class="about-cover-overlay"></div>
+          <span class="about-cover-tag"><svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-code"/></svg> </> Sm Mehmud</span>
+        </div>
+        <div class="about-profile-row">
+          <div class="about-profile">
+            <img src="/assets/dev/profile.jpg" alt="Sm Mehmud" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <span class="about-profile-fallback" style="display:none">SM</span>
+            <span class="about-profile-status"></span>
+          </div>
+        </div>
+        <div class="about-info">
+          <div class="about-name-row">
+            <h1 class="about-name">Sm Mehmud</h1>
+            <span class="about-verified"><svg class="icon"><use href="/icons/ui-sprite.svg#i-check"/></svg></span>
+          </div>
+          <div class="about-role">Developer • SmStudio</div>
+          <span class="about-tagline">&lt;/&gt; Sm Mehmud</span>
+          <p class="about-bio">Building SmStudio — a self-hosted, fast and minimal media downloader &amp; file manager PWA. Passionate about Termux, Python, and native-feel web apps.</p>
+          <div class="about-stats">
+            <div class="about-stat"><div class="about-stat-value">v2.0.0</div><div class="about-stat-label">Version</div></div>
+            <div class="about-stat"><div class="about-stat-value">FastAPI</div><div class="about-stat-label">Backend</div></div>
+            <div class="about-stat"><div class="about-stat-value">PWA</div><div class="about-stat-label">App Type</div></div>
+          </div>
+        </div>
+        <div class="about-contact-grid">
+          <a class="about-contact-chip telegram" href="https://t.me/SmMehmud18" target="_blank" rel="noopener">
+            <div class="about-contact-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-send"/></svg></div>
+            <div class="about-contact-text"><div class="about-contact-label">Telegram</div><div class="about-contact-value">t.me/SmMehmud18</div></div>
+          </a>
+          <a class="about-contact-chip email" href="mailto:sazidmehmudemail@gmail.com">
+            <div class="about-contact-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-mail"/></svg></div>
+            <div class="about-contact-text"><div class="about-contact-label">Email</div><div class="about-contact-value">sazidmehmudemail@gmail.com</div></div>
+          </a>
+          <a class="about-contact-chip github" href="https://github.com/sazidmehmud" target="_blank" rel="noopener">
+            <div class="about-contact-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-github"/></svg></div>
+            <div class="about-contact-text"><div class="about-contact-label">GitHub</div><div class="about-contact-value">@sazidmehmud</div></div>
+          </a>
+          <a class="about-contact-chip project" href="https://github.com/sazidmehmud/SmStudio" target="_blank" rel="noopener">
+            <div class="about-contact-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-code"/></svg></div>
+            <div class="about-contact-text"><div class="about-contact-label">Project</div><div class="about-contact-value">SmStudio</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="about-footer">
+        Designed &amp; developed with ❤️ on Termux<br/>
+        <span class="about-signature">&lt;/&gt; Sm Mehmud</span>
+      </div>
+    </main>
+  </div>
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/js/common.js?v=2.0.9"></script>
+  <script src="/js/nav.js?v=2.0.9"></script>
+</body>
+</html>

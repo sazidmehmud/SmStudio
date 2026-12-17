@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+  <meta name="theme-color" content="#080a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="SmStudio v2.0 — Fast media downloader & file manager PWA" />
+  <title>SmStudio • Media Downloader & File Manager</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/base.css?v=2.0.9" />
+  <link rel="stylesheet" href="/css/layout.css?v=2.0.9" />
+  <link rel="stylesheet" href="/css/components.css?v=2.0.9" />
+  <link rel="stylesheet" href="/css/modals.css?v=2.0.9" />
+  <link rel="stylesheet" href="/css/pages.css?v=2.0.9" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4ade80"/>
+        <stop offset="1" stop-color="#22d3ee"/>
+      </linearGradient>
+      <symbol id="brandLogo" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#brandGrad)"/>
+        <path d="M24 20 L24 44 L43 32 Z" fill="#ffffff"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-logo">
+      <svg viewBox="0 0 64 64"><use href="#brandLogo"/></svg>
+    </div>
+    <div class="splash-title">SmStudio</div>
+    <div class="splash-sub">Media Downloader &amp; File Manager</div>
+    <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+  </div>
+
+  <div class="app-shell">
+    <aside id="drawer" class="drawer" role="navigation" aria-label="Main menu">
+      <div class="drawer-backdrop" data-close-drawer></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div class="drawer-logo"><svg viewBox="0 0 64 64"><use href="#brandLogo"/></svg></div>
+          <div>
+            <div class="drawer-title">SmStudio</div>
+            <div class="drawer-sub">v2.0.0</div>
+          </div>
+        </div>
+        <nav class="drawer-nav">
+          <button class="drawer-item" data-drawer-tab="downloader" type="button">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-download"/></svg>
+            <span>Downloader</span>
+          </button>
+          <button class="drawer-item" data-drawer-tab="downloads" type="button">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-clock"/></svg>
+            <span>Downloads</span>
+          </button>
+          <button class="drawer-item" data-drawer-tab="files" type="button">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-folder"/></svg>
+            <span>Files</span>
+          </button>
+          <div class="drawer-divider"></div>
+          <a class="drawer-item" href="/settings" data-nav-page>
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-settings"/></svg>
+            <span>Settings</span>
+          </a>
+          <a class="drawer-item" href="/about" data-nav-page>
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-user"/></svg>
+            <span>About Dev</span>
+          </a>
+          <a class="drawer-item" href="/support" data-nav-page>
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-help"/></svg>
+            <span>Support &amp; Contact</span>
+          </a>
+          <a class="drawer-item" href="/terms" data-nav-page>
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-document"/></svg>
+            <span>Terms of Service</span>
+          </a>
+          <a class="drawer-item" href="/privacy" data-nav-page>
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-shield"/></svg>
+            <span>Privacy Policy</span>
+          </a>
+          <div class="drawer-divider"></div>
+          <button class="drawer-item hidden" id="drawerInstall" type="button">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-install"/></svg>
+            <span>Install App</span>
+          </button>
+          <button class="drawer-item danger" id="drawerClearHistory" type="button">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-trash"/></svg>
+            <span>Clear History</span>
+          </button>
+        </nav>
+        <div class="drawer-footer">
+          <div>SmStudio v2.0.0</div>
+          <div>Dev: Sm Mehmud</div>
+        </div>
+      </div>
+    </aside>
+
+    <header class="app-header">
+      <div class="brand">
+        <button id="menuBtn" class="btn-icon" type="button" aria-label="Menu">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-menu"/></svg>
+        </button>
+        <div class="brand-logo"><svg viewBox="0 0 64 64"><use href="#brandLogo"/></svg></div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1 class="brand-title">SmStudio</h1>
+            <span class="version-chip">v2.0.0</span>
+          </div>
+          <p class="brand-sub">Media Downloader &amp; File Manager</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="speed-pill hidden" id="headerSpeed" title="Live download speed">
+          <svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-bolt"/></svg>
+          <span id="headerSpeedText">0 KB/s</span>
+        </div>
+        <div class="header-status" id="connStatus">
+          <span id="connDot" class="status-dot"></span>
+          <span id="connText" class="status-text">Online</span>
+        </div>
+        <button id="installBtn" class="btn-icon hidden" type="button" aria-label="Install App">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-install"/></svg>
+        </button>
+        <a href="/settings" class="btn-icon" data-nav-page aria-label="Settings">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-settings"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="tab-downloader" class="tab-panel active">
+        <div class="card paste-card">
+          <label class="card-label" for="urlInput">ভিডিও / অডিও লিংক পেস্ট করুন</label>
+          <div class="input-row">
+            <input id="urlInput" type="url" class="text-input" placeholder="https://youtube.com/watch?v=..." autocomplete="off" spellcheck="false" inputmode="url" />
+            <button id="pasteBtn" class="btn btn-icon btn-ghost" type="button" aria-label="Paste">
+              <svg class="icon"><use href="/icons/ui-sprite.svg#i-paste"/></svg>
+            </button>
+            <button id="clearUrlBtn" class="btn btn-icon btn-ghost" type="button" aria-label="Clear">
+              <svg class="icon"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+            </button>
+          </div>
+          <div id="urlMessage" class="inline-message hidden" role="alert" aria-live="polite"></div>
+          <div class="action-row">
+            <button id="analyzeBtn" class="btn btn-primary btn-block" type="button">
+              <svg class="icon"><use href="/icons/ui-sprite.svg#i-search"/></svg>
+              <span>লিংক বিশ্লেষণ করুন</span>
+            </button>
+          </div>
+          <div class="quick-hints">
+            <span class="hint-chip"><svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-film"/></svg> YouTube</span>
+            <span class="hint-chip">Facebook</span>
+            <span class="hint-chip">TikTok</span>
+            <span class="hint-chip">Instagram</span>
+            <span class="hint-chip">Direct MP4/MP3</span>
+          </div>
+        </div>
+
+        <div id="analyzeSkeleton" class="skeleton-card card hidden" aria-hidden="true">
+          <div class="skeleton-row">
+            <div class="skeleton skeleton-thumb"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton skeleton-line w-90"></div>
+              <div class="skeleton skeleton-line w-60"></div>
+              <div class="skeleton skeleton-line w-40"></div>
+            </div>
+          </div>
+          <div class="skeleton-grid">
+            <div class="skeleton skeleton-tile"></div>
+            <div class="skeleton skeleton-tile"></div>
+            <div class="skeleton skeleton-tile"></div>
+            <div class="skeleton skeleton-tile"></div>
+          </div>
+        </div>
+
+        <div id="analyzeSection" class="hidden">
+          <div class="card media-card">
+            <div class="media-head">
+              <div class="thumb-wrap">
+                <img id="mediaThumb" class="media-thumb" alt="Thumbnail" />
+                <span id="mediaPlatform" class="platform-badge">Media</span>
+              </div>
+              <div class="media-meta">
+                <h2 id="mediaTitle" class="media-title">—</h2>
+                <p id="mediaUploader" class="media-sub"></p>
+                <p id="mediaDuration" class="media-sub"></p>
+              </div>
+            </div>
+          </div>
+          <div class="section-head">
+            <h3>কোয়ালিটি সিলেক্ট করুন</h3>
+            <div class="quality-filter" role="tablist">
+              <button class="filter-chip active" data-kind="all" type="button" role="tab">All</button>
+              <button class="filter-chip" data-kind="video" type="button" role="tab">Video</button>
+              <button class="filter-chip" data-kind="audio" type="button" role="tab">Audio</button>
+            </div>
+          </div>
+          <div id="qualityList" class="quality-grid"></div>
+        </div>
+      </section>
+
+      <section id="tab-downloads" class="tab-panel">
+        <div class="section-head">
+          <h3>ডাউনলোড কিউ</h3>
+          <button id="refreshDownloadsBtn" class="btn btn-ghost btn-sm" type="button">
+            <svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-refresh"/></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+        <div class="segment-bar" id="downloadFilterBar" role="tablist">
+          <button class="segment-btn active" data-filter="all" type="button">All</button>
+          <button class="segment-btn" data-filter="active" type="button">Active</button>
+          <button class="segment-btn" data-filter="completed" type="button">Done</button>
+          <button class="segment-btn" data-filter="failed" type="button">Failed</button>
+        </div>
+        <div id="downloadsList" class="task-list">
+          <div class="empty-state">
+            <div class="empty-icon"><svg class="icon icon-lg"><use href="/icons/ui-sprite.svg#i-download"/></svg></div>
+            <p>এখনো কোনো ডাউনলোড নেই।</p>
+            <p class="muted">Downloader ট্যাব থেকে লিংক পেস্ট করে শুরু করুন।</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-files" class="tab-panel">
+        <div class="storage-card card">
+          <div class="storage-row">
+            <div class="storage-info">
+              <span class="muted">SmStudio ফোল্ডার</span>
+              <div id="storageDir" class="storage-dir">—</div>
+            </div>
+            <div class="storage-stats">
+              <div><strong id="storageCount">0</strong> <span class="muted">ফাইল</span></div>
+              <div><strong id="storageUsed">0 B</strong> <span class="muted">ব্যবহৃত</span></div>
+              <div><strong id="storageFree">—</strong> <span class="muted">ফ্রি</span></div>
+            </div>
+          </div>
+          <div class="storage-bar"><div id="storageBarFill" class="storage-bar-fill"></div></div>
+        </div>
+        <div class="files-toolbar">
+          <div class="search-wrap">
+            <svg class="icon icon-sm search-icon"><use href="/icons/ui-sprite.svg#i-search"/></svg>
+            <input id="fileSearch" type="search" class="text-input with-icon" placeholder="ফাইল সার্চ করুন..." />
+          </div>
+          <button id="fileViewToggle" class="btn btn-icon btn-ghost" type="button" aria-label="Toggle view">
+            <svg class="icon" id="fileViewIcon"><use href="/icons/ui-sprite.svg#i-grid"/></svg>
+          </button>
+          <button id="refreshFilesBtn" class="btn btn-icon btn-ghost" type="button" aria-label="Refresh">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-refresh"/></svg>
+          </button>
+        </div>
+        <div id="filesList" class="files-list view-list">
+          <div class="empty-state">
+            <div class="empty-icon"><svg class="icon icon-lg"><use href="/icons/ui-sprite.svg#i-folder"/></svg></div>
+            <p>কোনো ফাইল নেই।</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="miniPlayer" class="mini-player hidden" aria-live="polite">
+    <div class="mini-player-thumb" id="miniPlayerThumb">
+      <svg class="icon"><use href="/icons/ui-sprite.svg#i-music"/></svg>
+    </div>
+    <div class="mini-player-info" id="miniPlayerExpand" role="button" tabindex="0">
+      <div id="miniPlayerTitle" class="mini-player-title">—</div>
+      <div class="mini-player-progress"><div id="miniPlayerBar" class="mini-player-bar"></div></div>
+    </div>
+    <button id="miniPlayerToggle" class="btn-icon" type="button" aria-label="Play/Pause">
+      <svg class="icon"><use href="/icons/ui-sprite.svg#i-pause"/></svg>
+    </button>
+    <button id="miniPlayerClose" class="btn-icon" type="button" aria-label="Close">
+      <svg class="icon icon-sm"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+    </button>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="downloader" type="button">
+      <svg class="icon"><use href="/icons/ui-sprite.svg#i-download"/></svg>
+      <span class="nav-label">Downloader</span>
+    </button>
+    <button class="nav-item" data-tab="downloads" type="button">
+      <svg class="icon"><use href="/icons/ui-sprite.svg#i-clock"/></svg>
+      <span class="nav-label">Downloads</span>
+      <span id="activeBadge" class="nav-badge hidden">0</span>
+    </button>
+    <button class="nav-item" data-tab="files" type="button">
+      <svg class="icon"><use href="/icons/ui-sprite.svg#i-folder"/></svg>
+      <span class="nav-label">Files</span>
+    </button>
+  </nav>
+
+  <div id="playerModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="playerModal"></div>
+    <div class="modal-content player-content">
+      <div class="modal-head">
+        <h3 id="playerTitle">Play</h3>
+        <button class="btn-icon" data-close="playerModal" type="button" aria-label="Close">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="player-body">
+        <video id="playerVideo" class="hidden" controls playsinline></video>
+        <audio id="playerAudio" class="hidden" controls></audio>
+        <img id="playerImage" class="hidden player-image" alt="Preview" />
+      </div>
+      <div id="playerControls" class="player-controls">
+        <div class="ctrl-group">
+          <button id="playerSkipBack" class="btn-icon" type="button" aria-label="Back 5s">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-skip-back"/></svg>
+          </button>
+          <button id="playerPlay" class="btn-icon" type="button" aria-label="Play/Pause">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-pause"/></svg>
+          </button>
+          <button id="playerSkipFwd" class="btn-icon" type="button" aria-label="Forward 5s">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-skip-forward"/></svg>
+          </button>
+        </div>
+        <div class="ctrl-group">
+          <button id="playerSpeed" class="player-speed-btn" type="button">1x</button>
+          <button id="playerFullscreen" class="btn-icon" type="button" aria-label="Fullscreen">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-fullscreen"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="renameModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="renameModal"></div>
+    <div class="modal-content sheet-content">
+      <div class="modal-head">
+        <h3>ফাইল রিনেম করুন</h3>
+        <button class="btn-icon" data-close="renameModal" type="button" aria-label="Close">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input id="renameInput" type="text" class="text-input" placeholder="নতুন নাম" />
+        <div class="modal-actions">
+          <button id="renameCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="renameSaveBtn" class="btn btn-primary" type="button">
+            <svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-check"/></svg>
+            <span>Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="redownloadModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="redownloadModal"></div>
+    <div class="modal-content sheet-content redownload-content">
+      <div class="modal-head">
+        <h3>
+          <svg class="icon icon-sm"><use href="/icons/ui-sprite.svg#i-refresh"/></svg>
+          Re-download
+        </h3>
+        <button class="btn-icon" data-close="redownloadModal" type="button" aria-label="Close">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="redownload-file">
+          <div class="redownload-file-icon" id="redownloadFileIcon">
+            <svg class="icon"><use href="/icons/ui-sprite.svg#i-file"/></svg>
+          </div>
+          <div class="redownload-file-name" id="redownloadFileName">—</div>
+        </div>
+        <div class="redownload-hint" id="redownloadHint">Loading available formats...</div>
+        <div id="redownloadOptions" class="redownload-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-backdrop" data-close="confirmModal"></div>
+    <div class="modal-content confirm-content sheet-content">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Confirm</h3>
+        <button class="btn-icon" data-close="confirmModal" type="button" aria-label="Close">
+          <svg class="icon"><use href="/icons/ui-sprite.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmMessage" class="confirm-text">Are you sure?</div>
+        <div id="confirmFileName" class="confirm-file-name hidden"></div>
+        <div class="modal-actions">
+          <button id="confirmCancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button id="confirmOkBtn" class="btn btn-danger" type="button">
+            <svg class="icon icon-xs"><use href="/icons/ui-sprite.svg#i-trash"/></svg>
+            <span id="confirmOkText">Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/js/common.js?v=2.0.9"></script>
+  <script src="/js/nav.js?v=2.0.9"></script>
+  <script src="/js/api.js?v=2.0.9"></script>
+  <script src="/js/player.js?v=2.0.9"></script>
+  <script src="/js/app.js?v=2.0.9"></script>
+</body>
+</html>
+<!-- END_INDEX_HTML -->

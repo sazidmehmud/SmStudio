@@ -1,0 +1,322 @@
+/* ==========================================================================
+   SmStudio v2.0 — modals.css
+   Modals, bottom sheets, player, re-download chooser, settings, confirm
+   ========================================================================== */
+
+/* ============ Modal Base ============ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: fadeBackdrop 0.18s ease;
+}
+
+.modal-content {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--bg-elev);
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: popIn 0.18s var(--ease);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Bottom sheet variant */
+.modal-content.sheet-content {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 16px));
+  max-height: 86vh;
+  border-radius: 22px;
+  animation: sheetUp 0.26s var(--ease);
+}
+.modal:has(.sheet-content) { align-items: flex-end; }
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  background: var(--bg-elev);
+  z-index: 2;
+}
+.modal-head h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  word-break: break-word;
+}
+.modal-body { padding: 14px; }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ============ Player Modal ============ */
+.player-content { width: min(720px, 100%); }
+.player-body { padding: 9px; background: #000; }
+.player-body video,
+.player-body audio {
+  width: 100%;
+  max-height: 62vh;
+  border-radius: 10px;
+  display: block;
+  background: #000;
+}
+.player-image {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+/* Custom player control bar (optional layer) */
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(17, 22, 34, 0.96);
+  border-top: 1px solid var(--glass-border);
+}
+.player-controls .ctrl-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.player-controls .btn-icon { width: 38px; height: 38px; }
+.player-speed-btn {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+/* ============ Rename / Confirm Sheet ============ */
+.confirm-content { width: min(480px, 100%); }
+.confirm-text {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.confirm-file-name {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* ============ Re-download Format Chooser Sheet ============ */
+.redownload-content { width: min(720px, calc(100% - 16px)); }
+.redownload-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 12px;
+}
+.redownload-file-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--accent-2);
+  border: 1px solid var(--glass-border);
+}
+.redownload-file-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  word-break: break-word;
+  line-height: 1.35;
+}
+.redownload-hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.redownload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 9px;
+}
+.redownload-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-card-2));
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), transform 0.1s;
+  text-align: left;
+}
+.redownload-opt:hover { border-color: rgba(74, 222, 128, 0.45); }
+.redownload-opt:active { transform: scale(0.975); }
+.redownload-opt-title { font-size: 13px; font-weight: 800; }
+.redownload-opt-sub { font-size: 11px; color: var(--text-dim); }
+
+/* ============ Settings Rows & Switches ============ */
+.settings-body { display: flex; flex-direction: column; gap: 4px; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.setting-row:last-of-type { border-bottom: none; }
+.setting-row label { font-size: 13px; font-weight: 600; }
+
+.select-input {
+  background: var(--bg-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: inherit;
+  padding: 8px 10px;
+  outline: none;
+  min-width: 140px;
+}
+.select-input:focus { border-color: var(--accent); }
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 46px;
+  height: 27px;
+  border-radius: 999px;
+  background: #1e2637;
+  border: 1px solid var(--glass-border-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+  flex: 0 0 auto;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform var(--dur) var(--ease), background var(--dur);
+}
+.switch:checked {
+  background: var(--grad-primary);
+  border-color: transparent;
+}
+.switch:checked::after {
+  transform: translateX(19px);
+  background: #04120a;
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 10px 0;
+}
+
+.about-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+}
+.about-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.about-box p { font-size: 11.5px; line-height: 1.5; }
+
+/* ============ Diagnostics / Info Rows ============ */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  font-size: 12.5px;
+}
+.info-row .label {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.info-row .value {
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+  word-break: break-all;
+}
+.info-row .value.ok { color: var(--accent); }
+.info-row .value.bad { color: var(--danger); }
+.info-row .value.warn { color: var(--accent-amber); }
+
+/* ============ Responsive ============ */
+@media (max-width: 480px) {
+  .modal { padding: 10px; }
+  .setting-row { flex-wrap: wrap; }
+  .select-input { min-width: 120px; }
+  .redownload-grid { grid-template-columns: 1fr 1fr; }
+  .player-body video,
+  .player-body audio { max-height: 55vh; }
+}

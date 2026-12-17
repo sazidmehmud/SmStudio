@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080a0f"/>
+  <title>Support &amp; Contact • SmStudio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="stylesheet" href="/css/base.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/layout.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/components.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/pages.css?v=2.0.9"/>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a href="/" class="btn-icon" aria-label="Back"><svg class="icon"><use href="/icons/ui-sprite.svg#i-chevron-left"/></svg></a>
+      <div class="page-title">Support</div>
+    </header>
+    <main class="page-main support-page">
+      <div class="support-hero">
+        <div class="support-hero-icon"><svg class="icon icon-lg"><use href="/icons/ui-sprite.svg#i-help"/></svg></div>
+        <div class="support-hero-title">Need Help?</div>
+        <div class="support-hero-desc">Found a bug or have a feature idea? Reach out directly — feedback makes SmStudio better.</div>
+      </div>
+      <div class="support-grid">
+        <a class="support-card telegram" href="https://t.me/SmMehmud18" target="_blank" rel="noopener">
+          <div class="support-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-send"/></svg></div>
+          <div class="support-title">Telegram</div>
+          <div class="support-desc">Fastest way to reach me</div>
+          <div class="support-link">t.me/SmMehmud18 <svg class="icon"><use href="/icons/ui-sprite.svg#i-external-link"/></svg></div>
+        </a>
+        <a class="support-card email" href="mailto:sazidmehmudemail@gmail.com">
+          <div class="support-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-mail"/></svg></div>
+          <div class="support-title">Email</div>
+          <div class="support-desc">For detailed reports</div>
+          <div class="support-link">sazidmehmudemail@gmail.com</div>
+        </a>
+        <a class="support-card github" href="https://github.com/sazidmehmud/SmStudio" target="_blank" rel="noopener">
+          <div class="support-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-github"/></svg></div>
+          <div class="support-title">GitHub</div>
+          <div class="support-desc">Source, issues &amp; updates</div>
+          <div class="support-link">sazidmehmud/SmStudio <svg class="icon"><use href="/icons/ui-sprite.svg#i-external-link"/></svg></div>
+        </a>
+      </div>
+      <div class="support-faq">
+        <h3><svg class="icon icon-sm"><use href="/icons/ui-sprite.svg#i-info"/></svg> Quick FAQ</h3>
+        <div class="faq-item">
+          <div class="faq-q">Download fails on some links?</div>
+          <div class="faq-a">Open Settings → System Info and tap “Update yt-dlp”. Some sites may require cookies or login.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Files show 0 in Files tab?</div>
+          <div class="faq-a">Make sure Termux server is still running (`bash scripts/start.sh`) and storage permission granted via `termux-setup-storage`.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Where are files saved?</div>
+          <div class="faq-a">Usually /sdcard/SmStudio. If not writable, fallback is ~/SmStudio/downloads.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Slow download speed?</div>
+          <div class="faq-a">Install aria2 (`pkg install -y aria2`) for 16-connection mode. Speed depends on network and server limits.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/common.js?v=2.0.9"></script>
+  <script src="/js/nav.js?v=2.0.9"></script>
+</body>
+</html>

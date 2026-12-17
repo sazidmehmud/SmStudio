@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+downloads/
+data/history.json
+*.log
+*.part
+*.ytdl
+.DS_Store

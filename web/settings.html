@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#080a0f"/>
+  <title>Settings • SmStudio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <link rel="stylesheet" href="/css/base.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/layout.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/components.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/modals.css?v=2.0.9"/>
+  <link rel="stylesheet" href="/css/pages.css?v=2.0.9"/>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <a href="/" class="btn-icon" aria-label="Back">
+        <svg class="icon"><use href="/icons/ui-sprite.svg#i-chevron-left"/></svg>
+      </a>
+      <div class="page-title">Settings</div>
+      <div class="header-status">
+        <span id="connDot" class="status-dot"></span>
+        <span id="connText" class="status-text">Online</span>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- Server Diagnostics -->
+      <div class="settings-section">
+        <div class="settings-section-label">Server &amp; Diagnostics</div>
+        <div class="settings-card">
+          <div class="status-grid" id="statusGrid">
+            <div class="status-card">
+              <div class="status-card-head"><svg class="icon"><use href="/icons/ui-sprite.svg#i-code"/></svg> App</div>
+              <div class="status-card-value" id="stApp">—</div>
+              <div class="status-card-sub" id="stPython">Python —</div>
+            </div>
+            <div class="status-card">
+              <div class="status-card-head"><svg class="icon"><use href="/icons/ui-sprite.svg#i-download"/></svg> yt-dlp</div>
+              <div class="status-card-value" id="stYtdlp">—</div>
+              <div class="status-card-sub">Extractor</div>
+            </div>
+            <div class="status-card">
+              <div class="status-card-head"><svg class="icon"><use href="/icons/ui-sprite.svg#i-film"/></svg> ffmpeg</div>
+              <div class="status-card-value" id="stFfmpeg">—</div>
+              <div class="status-card-sub" id="stFfprobe">ffprobe —</div>
+            </div>
+            <div class="status-card">
+              <div class="status-card-head"><svg class="icon"><use href="/icons/ui-sprite.svg#i-bolt"/></svg> aria2c</div>
+              <div class="status-card-value" id="stAria">—</div>
+              <div class="status-card-sub">Multi-connection</div>
+            </div>
+          </div>
+          <div class="settings-action-row">
+            <button id="updateYtdlpBtn" class="btn btn-primary btn-block btn-update" type="button">
+              <svg class="icon"><use href="/icons/ui-sprite.svg#i-refresh"/></svg>
+              <span>Update yt-dlp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Defaults -->
+      <div class="settings-section">
+        <div class="settings-section-label">Download Defaults</div>
+        <div class="settings-card">
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon green"><svg class="icon"><use href="/icons/ui-sprite.svg#i-gauge"/></svg></div>
+            <div class="settings-item-body">
+              <div class="settings-item-title">Default Quality</div>
+              <div class="settings-item-desc">Used to highlight preferred quality card</div>
+            </div>
+            <select id="serverQuality" class="select-input">
+              <option value="best">Best</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+              <option value="audio">Audio</option>
+            </select>
+          </div>
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon purple"><svg class="icon"><use href="/icons/ui-sprite.svg#i-clock"/></svg></div>
+            <div class="settings-item-body">
+              <div class="settings-item-title">Max Concurrent Downloads</div>
+              <div class="settings-item-desc">Applied on server immediately</div>
+            </div>
+            <select id="serverConcurrency" class="select-input">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage & History -->
+      <div class="settings-section">
+        <div class="settings-section-label">Storage</div>
+        <div class="settings-card">
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon amber"><svg class="icon"><use href="/icons/ui-sprite.svg#i-folder"/></svg></div>
+            <div class="settings-item-body">
+              <div class="settings-item-title">Download Folder</div>
+              <div class="settings-item-desc" id="serverDownloadDir">—</div>
+            </div>
+          </div>
+          <button id="clearHistoryBtn" class="settings-item danger" type="button">
+            <div class="settings-item-icon danger"><svg class="icon"><use href="/icons/ui-sprite.svg#i-trash"/></svg></div>
+            <div class="settings-item-body">
+              <div class="settings-item-title">Clear Download History</div>
+              <div class="settings-item-desc">Removes completed/failed/cancelled tasks only</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- App Settings (client) -->
+      <div class="settings-section">
+        <div class="settings-section-label">App Experience</div>
+        <div class="settings-card">
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-bolt"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Haptic Feedback</div></div>
+            <input id="clientHaptics" type="checkbox" class="switch" checked/>
+          </div>
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-play"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Autoplay Player</div></div>
+            <input id="clientAutoplay" type="checkbox" class="switch" checked/>
+          </div>
+          <div class="settings-item settings-item-static">
+            <div class="settings-item-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-music"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Mini Player Bar</div></div>
+            <input id="clientMiniPlayer" type="checkbox" class="switch" checked/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="settings-section">
+        <div class="settings-section-label">More</div>
+        <div class="settings-card">
+          <a class="settings-item" href="/about">
+            <div class="settings-item-icon pink"><svg class="icon"><use href="/icons/ui-sprite.svg#i-user"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">About Dev</div><div class="settings-item-desc">Sm Mehmud</div></div>
+            <svg class="icon settings-item-chevron"><use href="/icons/ui-sprite.svg#i-chevron-right"/></svg>
+          </a>
+          <a class="settings-item" href="/support">
+            <div class="settings-item-icon green"><svg class="icon"><use href="/icons/ui-sprite.svg#i-help"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Support &amp; Contact</div></div>
+            <svg class="icon settings-item-chevron"><use href="/icons/ui-sprite.svg#i-chevron-right"/></svg>
+          </a>
+          <a class="settings-item" href="/terms">
+            <div class="settings-item-icon"><svg class="icon"><use href="/icons/ui-sprite.svg#i-document"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Terms of Service</div></div>
+            <svg class="icon settings-item-chevron"><use href="/icons/ui-sprite.svg#i-chevron-right"/></svg>
+          </a>
+          <a class="settings-item" href="/privacy">
+            <div class="settings-item-icon purple"><svg class="icon"><use href="/icons/ui-sprite.svg#i-shield"/></svg></div>
+            <div class="settings-item-body"><div class="settings-item-title">Privacy Policy</div></div>
+            <svg class="icon settings-item-chevron"><use href="/icons/ui-sprite.svg#i-chevron-right"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="settings-card settings-about-card">
+        <div class="settings-about-logo">
+          <svg viewBox="0 0 64 64"><use href="/favicon.svg#"/></svg>
+        </div>
+        <div class="settings-about-name">SmStudio</div>
+        <div class="settings-about-ver" id="settingsVersion">v2.0.0</div>
+        <div class="settings-about-desc">Media Downloader &amp; File Manager PWA<br/>Built with FastAPI + yt-dlp + ffmpeg</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/js/common.js?v=2.0.9"></script>
+  <script src="/js/nav.js?v=2.0.9"></script>
+  <script src="/js/api.js?v=2.0.9"></script>
+  <script src="/js/settings.js?v=2.0.9"></script>
+</body>
+</html>

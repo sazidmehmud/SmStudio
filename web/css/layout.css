@@ -1,0 +1,498 @@
+/* ==========================================================================
+   SmStudio v2.0 — layout.css
+   App shell, glass header, drawer, bottom nav, mini-player, subpages
+   ========================================================================== */
+
+.app-shell,
+.page-shell {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-h) + 30px + env(safe-area-inset-bottom, 0px));
+  transition: padding-bottom var(--dur) var(--ease);
+}
+.page-shell {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+body.has-mini .app-shell {
+  padding-bottom: calc(var(--nav-h) + var(--mini-h) + 40px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ==========================================================================
+   Header (Glassmorphism, sticky)
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+  box-shadow: var(--shadow-glow);
+}
+.brand-logo svg,
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.brand-text { min-width: 0; }
+.brand-row { display: flex; align-items: center; gap: 7px; }
+.brand-title {
+  font-size: 17.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+.version-chip {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #04120a;
+  background: var(--grad-primary);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* Live speed pill */
+.speed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  white-space: nowrap;
+}
+.speed-pill .icon { color: var(--accent); }
+
+/* Network status */
+.header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulseDot 2.2s ease-in-out infinite;
+}
+.status-dot.offline {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger);
+  animation: none;
+}
+
+/* Icon buttons in header */
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  transition: background var(--dur-fast), color var(--dur-fast), transform 0.08s;
+}
+.btn-icon:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.btn-icon:active { transform: scale(0.92); }
+
+/* ==========================================================================
+   Main & Tab panels
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  padding: 14px 14px 8px;
+}
+.tab-panel { display: none; }
+.tab-panel.active {
+  display: block;
+  animation: tabIn var(--dur) var(--ease);
+}
+
+/* Subpage main */
+.page-main {
+  flex: 1;
+  padding: 16px 14px 10px;
+}
+
+/* ==========================================================================
+   Drawer (Side menu)
+   ========================================================================== */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.drawer.open { pointer-events: auto; }
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.drawer.open .drawer-backdrop { opacity: 1; }
+
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(310px, 84vw);
+  background: linear-gradient(180deg, rgba(17, 22, 34, 0.98), rgba(12, 16, 24, 0.98));
+  border-right: 1px solid var(--glass-border-strong);
+  box-shadow: 18px 0 48px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-104%);
+  transition: transform 0.28s var(--ease);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow-y: auto;
+}
+.drawer.open .drawer-panel { transform: translateX(0); }
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.drawer-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  box-shadow: var(--shadow-glow);
+}
+.drawer-logo svg,
+.drawer-logo img { width: 100%; height: 100%; }
+.drawer-title { font-size: 16px; font-weight: 800; }
+.drawer-sub { font-size: 11px; color: var(--text-dim); }
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  flex: 1;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition: background var(--dur-fast), color var(--dur-fast), transform 0.08s;
+}
+.drawer-item .icon { width: 19px; height: 19px; }
+.drawer-item:hover { background: rgba(255, 255, 255, 0.05); color: var(--text); }
+.drawer-item:active { transform: scale(0.98); }
+.drawer-item.active {
+  color: #04120a;
+  background: var(--grad-primary);
+  font-weight: 800;
+  box-shadow: var(--shadow-glow);
+}
+.drawer-item.danger { color: var(--danger); }
+.drawer-item.danger:hover { background: rgba(248, 113, 113, 0.12); }
+
+.drawer-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 8px 14px;
+}
+
+.drawer-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 11px;
+  color: var(--text-faint);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   Bottom Navigation (floating glass pill)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(720px, calc(100% - 22px));
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 7px;
+  border-radius: 22px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+  z-index: 50;
+}
+
+.nav-item {
+  position: relative;
+  border-radius: 15px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-dim);
+  font-family: inherit;
+  transition: background 0.2s var(--ease), color 0.2s, transform 0.1s;
+}
+.nav-item .icon { width: 21px; height: 21px; }
+.nav-item:active { transform: scale(0.95); }
+.nav-item.active {
+  color: #04120a;
+  background: var(--grad-primary);
+  font-weight: 800;
+  box-shadow: var(--shadow-glow);
+}
+.nav-label { font-size: 10.5px; letter-spacing: 0.2px; }
+
+.nav-badge {
+  position: absolute;
+  top: 3px;
+  right: calc(50% - 27px);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ==========================================================================
+   Mini Player Bar (fixed above bottom nav)
+   ========================================================================== */
+.mini-player {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom, 0px));
+  width: min(720px, calc(100% - 24px));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--shadow);
+  animation: slideUp 0.24s var(--ease);
+}
+.mini-player-thumb {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(34, 211, 238, 0.2));
+  border: 1px solid var(--glass-border);
+  color: var(--accent);
+}
+.mini-player-info { flex: 1; min-width: 0; cursor: pointer; }
+.mini-player-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+.mini-player-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #0b0f18;
+  overflow: hidden;
+}
+.mini-player-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--grad-primary);
+  transition: width 0.3s linear;
+}
+
+/* ==========================================================================
+   Toast Container (global)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: auto;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  flex-direction: column-reverse;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(430px, calc(100% - 24px));
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Subpage Header (Settings / About / Terms / Privacy / Support)
+   ========================================================================== */
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid var(--glass-border);
+}
+.page-title {
+  font-size: 17px;
+  font-weight: 800;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Network Offline Banner
+   ========================================================================== */
+.network-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a0b0b;
+  background: linear-gradient(90deg, #fbbf24, #f87171);
+  transform: translateY(-110%);
+  transition: transform 0.25s var(--ease);
+}
+.network-banner.show { transform: translateY(0); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 480px) {
+  .app-main,
+  .page-main { padding: 12px 12px 6px; }
+  .brand-sub { display: none; }
+  .header-status .status-text { display: none; }
+  .speed-pill span { font-size: 10px; }
+  .version-chip { display: none; }
+  .drawer-panel { width: min(300px, 86vw); }
+}
+
+@media (min-width: 720px) {
+  .app-main,
+  .page-main { padding: 18px 20px 10px; }
+  .brand-sub { display: block; }
+  .version-chip { display: inline-block; }
+}
+
+/* Landscape phones with small height */
+@media (max-height: 480px) and (orientation: landscape) {
+  .bottom-nav { height: 58px; }
+  .nav-label { display: none; }
+  .app-shell { padding-bottom: calc(58px + 24px + env(safe-area-inset-bottom, 0px)); }
+}
+
+
+body.has-mini .toast-container {
+  bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+}
