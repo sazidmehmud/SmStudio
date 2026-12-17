@@ -48,6 +48,20 @@
 For personal and authorized use only.
 Made with ❤️ on Termux by Sm Mehmud
 
+
+<details>
+<summary><b>🖥️ ASCII Logo</b></summary>
+
+```text
+  _____             _____  _               _  _        
+ /  ___|           /  ___|| |             | |(_)       
+ \ `--.  _ __ ___  \ `--. | |_  _   _   __| | _   ___  
+  `--. \| '_ ` _ \  `--. \| __|| | | | / _` || | / _ \ 
+ /\__/ /| | | | | |/\__/ /| |_ | |_| || (_| || || (_) |
+ \____/ |_| |_| |_|\____/  \__| \__,_| \__,_||_| \___/ 
+```
+
+</details>
 ---
 
 ## 📦 Installation (Step-by-Step)
